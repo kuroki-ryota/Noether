@@ -1,0 +1,336 @@
+\documentclass{article}
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+% \usepackage{tikz}
+% \usepackage{tikz-cd}
+\usepackage{mathtools,enumitem}
+\usepackage{xurl,here,capt-of}
+\usepackage{hyperref}
+\usepackage{bussproofs}
+\usepackage[capitalise]{cleveref}
+\hypersetup{colorlinks=true,citecolor=red}
+\setlistdepth{10}
+\renewlist{itemize}{itemize}{10}
+\let\OLDthebibliography\thebibliography
+\renewcommand\thebibliography[1]{
+  \OLDthebibliography{#1}
+  \setlength{\parskip}{0pt}
+  \setlength{\itemsep}{3pt plus 0.3ex}
+}
+\setlist[itemize]{label=$\bullet$}
+
+% \usetikzlibrary{arrows.meta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\concat}{%
+  \mathbin{{+}\mspace{-8mu}{+}}%
+}
+\newcommand\gen[1]{\langle{#1}\rangle}
+\newcommand\N{\mathbb{N}}
+\newcommand\Z{\mathbb{Z}}
+\newcommand\Q{\mathbb{Q}}
+\newcommand\F{\mathbb{F}}
+\renewcommand\P{\mathcal{P}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\f}{\mathfrak{f}}
+\newcommand{\phzero}{{\scriptstyle\blacksquare}}
+\newcommand{\phone}{{\scriptstyle\square}}
+\newcommand{\bars}{\mid}
+\newcommand{\seqbars}{\mid_{\mathrm{seq}}}
+\newcommand\R{\prec}
+\newcommand\Rinv{\succ}
+\newcommand{\SGoodideal}{\SGood_\mathrm{ideal}}
+\newcommand{\SGoodlist}{\SGood_\mathrm{list}}
+\newcommand{\Goodideal}{\Good_\mathrm{ideal}}
+\newcommand{\Goodlist}{\Good_\mathrm{list}}
+\newcommand{\CD}{\mathrm{CD}}
+\newcommand{\LPO}{\mathrm{LPO}}
+\DeclareMathOperator{\acc}{\mathsf{acc}}
+\DeclareMathOperator{\blocked}{\mathsf{Blocked}}
+\DeclareMathOperator{\Good}{\mathsf{Good}}
+\DeclareMathOperator{\CoGood}{\mathsf{CoGood}}
+\DeclareMathOperator{\SGood}{\mathsf{SGood}}
+\newcommand{\monotone}{{\mathrm{monotone}}}
+\DeclareMathOperator{\Mono}{\mathrm{Mono}}
+\DeclareMathOperator{\upset}{\uparrow}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\Idlfg}{Idl_{fg}}
+\DeclareMathOperator{\JL}{\mathsf{JL}}
+\DeclareMathOperator{\Kdim}{\mathsf{Kdim}}
+\DeclareMathOperator{\List}{List}
+
+\newenvironment{bprooftree}
+  {\leavevmode\hbox\bgroup}
+  {\DisplayProof\egroup}
+
+
+\begin{document}
+
+\title{Constructive theory of Noetherian rings}
+\author{Ryota Kuroki}
+% \keywords{Constructive algebra, Noetherian rings}
+% \subjclass[2020]{Primary: 13F20; Secondary: }
+
+\maketitle
+All rings are assumed to be commutative.
+\section{Bar predicates}
+We use $-,\phzero,\phone$ as placeholders.
+\begin{definition}
+    Let $\R$ be a binary relation on a set $X$, and let $P$ be a predicate on $X$.
+    \begin{enumerate}
+    \item
+    We inductively define a predicate $P\bars (-)$ on $X$ by
+    \[\begin{bprooftree}
+        \AxiomC{$P(x)$}
+        \UnaryInfC{$P\bars x$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$\forall y\in X.\,(x\R y\to P\bars y)$}
+        \UnaryInfC{$P\bars x$}
+    \end{bprooftree}.\]
+    If we want to make $X$ explicit, we write $P\bars_X x$ for $P\bars x$.
+    If $P\bars x$ holds, we say that $P$ \emph{bars $x$}.
+    \item We define a predicate $P\seqbars (-)$ on $X$ by
+    \[P\seqbars x:\equiv\forall a:\N\to X.\,((a_0=x\land \forall n\in \N.\,a_n\R a_{n+1})\to\exists n\in\N.\,P(a_n)).\]
+    \end{enumerate}
+    We always have $P\bars x\to P\seqbars x$.
+    The converse holds classically.
+\end{definition}
+A predicate $P$ on $X$ is \emph{monotone} if $\forall x,y\in X.\,(x\R y)\to (P(x)\to P(y))$.
+\begin{definition}
+    We inductively generate the monotonization $\Mono P$ of $P$ by
+    \[\begin{bprooftree}
+        \AxiomC{$P(x)$}
+        \UnaryInfC{$(\Mono P)(x)$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$x\R y\land(\Mono P)(x)$}
+        \UnaryInfC{$(\Mono P)(y)$}
+    \end{bprooftree}.\]
+\end{definition}
+Let $\upset x:=\{y\in X:(\Mono (x=(\phone)))(y)\}=\{y\in X:\exists x_0,\ldots,x_n\in X.\,x=x_0\R\cdots\R x_n=y\}$.
+\begin{lemma}\label{bar-monotone}
+    If $P$ is monotone, then $P\bars(-)$ is monotone.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to \forall y.\,(x\R y\to P\bars y))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $\forall y.\,(x\R y\to P\bars y)$ holds since $P$ is monotone.
+        \item If $\forall y\Rinv x.\,P\bars y$, then $\forall y.\,(x\R y\to P\bars y)$ holds.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{Pbars-Qbars}
+    Let $P,Q$ be predicates on $(X,\R)$ and let $x\in X$.
+    If $\forall y\in \upset x.\, (P(y)\to Q(y))$, then $(P\bars x)\to(Q\bars x)$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to((\forall y\in \upset x.\, (P(y)\to Q(y)))\to Q\bars x))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $(\forall y\in \upset x.\, (P(y)\to Q(y)))\to Q\bars x$.
+        \item If $\forall x'\Rinv x.\,P\bars x'$, then we have $\forall x'\Rinv x.\,((\forall y\in \upset x'.\, (P(y)\to Q(y)))\to Q\bars x')$ by the inductive hypothesis.
+        Hence $(\forall y\in \upset x.\, (P(y)\to Q(y)))\to Q\bars x$.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{bar-conjunction}
+    Let $P,Q$ be monotone predicates on $(X,\R)$.
+    If $P\bars x$ and $Q\bars x$, then $(P(\phone)\land Q(\phone))\bars x$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to(Q\bars x\to(P(\phone)\land Q(\phone))\bars x))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $\forall y\in\upset x.\,(Q(y)\to (P(y)\land Q(y)))$.
+        Hence $Q\bars x\to(P(\phone)\land Q(\phone))\bars x$ by \cref{Pbars-Qbars}.
+        \item If $\forall y\Rinv x.\,P\bars y$, then we have $\forall y\Rinv x.\,(Q\bars y\to(P(\phone)\land Q(\phone))\bars y)$ by the inductive hypothesis.
+        Hence $Q\bars x\to(P(\phone)\land Q(\phone))\bars x$ by \cref{bar-monotone}.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{bar-relative}
+    Let $A$ be a proposition, $P$ be a monotone predicate on $(X,\R)$, and $x\in X$.
+    If $(A\lor P(\phone))\bars x$ and $A\to (P\bars x)$, then $P\bars x$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,((A\lor P(\phone))\bars x\to ((A\to (P\bars x))\to P\bars x))$ by induction on the proof of $(A\lor P(\phone))\bars x$.
+    \begin{itemize}
+        \item If $A\lor P(x)$, then $(A\to (P\bars x))\to P\bars x$.
+        \item If $\forall y\Rinv x.\,(A\lor P(\phone))\bars y$, then we have $\forall y\Rinv x.\,((A\to (P\bars y))\to P\bars y)$
+        by the inductive hypothesis.
+        Hence $(A\to (P\bars x))\to P\bars x$ by \cref{bar-monotone}.\qedhere
+    \end{itemize}
+\end{proof}
+\section{Noetherian rings}
+Let $[x_0,\ldots,x_{n-1}].x_n$ denote the list $[x_0,\ldots,x_n]$.
+Let $\sigma\concat\sigma'$ denote the concatenation of the lists $\sigma$, $\sigma'$.
+Let $\gen{x_0,\ldots,x_{n-1}}$ denote the submodule generated by $x_0,\ldots,x_{n-1}$.
+\begin{definition}
+    An $R$-module $M$ is
+    \emph{Noetherian}
+        if $(\List M,{\R})$ satisfies $\Good_M\bars []$,
+        where $\R$ and $\Good_M$ is defined by
+        \begin{align*}
+            \sigma\R\sigma'&:\equiv\exists x\in M.\,\sigma'=\sigma.x,\\
+            \Good_M[x_0,\ldots,x_{n-1}]&:\equiv \exists k<n.\,x_k\in\gen{x_0,\ldots,x_{k-1}}.
+        \end{align*}
+    If the context is clear, we write $\Good$ for $\Good_M$.
+    A ring $R$ is Noetherian if it is Noetherian as an $R$-module.
+  This definition is equivalent to the definition in \cite{CP99}.
+\end{definition}
+Let $\gen{[\sigma_0,\ldots,\sigma_{n-1}]}:=\gen{\sigma_0,\ldots,\sigma_{n-1}}:=\gen{\sigma_0}+\cdots+\gen{\sigma_{n-1}}$.
+\begin{definition}
+  We define a relation $\R$ and a predicate $\Good_{\List M}$ on $\List(\List M)$ by
+        \begin{align*}
+            \Sigma\R\Sigma'&:\equiv\exists \sigma\in \List M.\,\Sigma'=\Sigma.\sigma,\\
+            \Good_{\List M}[\sigma_0,\ldots,\sigma_{n-1}]&:\equiv \exists k<n.\,\sigma_k\subseteq\gen{\sigma_0,\ldots,\sigma_{k-1}}.
+        \end{align*}
+\end{definition}
+\begin{theorem}\label{elem-list}
+  $\forall \sigma\in \List M.\,(\Good_M\bars \sigma\to \forall \Sigma\in \List(\List M).\,(\sigma\subseteq\gen{\Sigma}\to(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma))$.
+\end{theorem}
+\begin{proof}
+  We prove this by induction on the proof of $\Good_M\bars \sigma$.
+  \begin{itemize}
+    \item If $\Good_M\sigma$, then $\forall \Sigma\in \List(\List M).\,(\sigma\subseteq\gen{\Sigma}\to(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma)$ holds.
+    \item If $\forall x\in M.\, \Good_M\bars\sigma.x$, then by the inductive hypothesis, we have
+    \begin{equation}
+    \forall x\in M.\,\forall \Sigma'\in \List(\List M).\,(\sigma.x\subseteq\gen{\Sigma'}\to(\Good_M (\sigma.x)\lor \Good_{\List M}(\phone))\bars\Sigma').\label{eq:elem-list-ih}
+    \end{equation}
+    Let $\Sigma\in \List(\List M)$ and assume $\sigma\subseteq\gen{\Sigma}$.
+    To prove $(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma$,
+    it suffices to prove $\forall \tau\in \List M.\,(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau$.
+    \begin{itemize}
+      \item Let $\tau=[x_0,\ldots,x_{n-1}]\in \List M$.
+      By \cref{eq:elem-list-ih}, we have
+      \[\bigwedge_{k<n}((\Good_M (\sigma.x_k)\lor \Good_{\List M}(\phone))\bars\Sigma.\tau).\]
+      Hence, by \cref{bar-conjunction}, we have
+      \[\left(\bigwedge_{k<n}(\Good_M (\sigma.x_k)\lor \Good_{\List M}(\phone))\right)\bars\Sigma.\tau.\]
+      Hence,
+      \[(\tau\subseteq \gen{\sigma}\lor\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau.\]
+      Since $\tau\subseteq \gen{\sigma}\to (\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau$, we have
+      \[(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau\]
+      by \cref{bar-relative}.
+    \qedhere
+    \end{itemize}
+  \end{itemize}
+\end{proof}
+\begin{corollary}\label{elem-list-cor}
+    If $M$ is Noetherian, then $\Good_{\List M}\bars[]$.
+\end{corollary}
+\begin{proof}
+    Let $\sigma:=[]$ and $\Sigma:=[]$ in \cref{elem-list}.
+\end{proof}
+The following hold:
+\begin{itemize}
+    \item If $N$ is a submodule of a Noetherian module $M$, then $N$ is Noetherian.
+    \item If $R\to S$ is a surjective ring homomorphism and $R$ is Noetherian, then $S$ is Noetherian.
+    \item If $R$ is Noetherian, then $R[X]$ is Noetherian \cite{CP99}.
+    More generally, every algebra of finite type over a Noetherian ring is Noetherian.
+\end{itemize}
+% \begin{theorem}[{\cite[Corollary 16]{CP99}}]
+%     If $R$ is Noetherian, then $R[X]$ is Noetherian.
+% \end{theorem}
+% \begin{corollary}
+%     If $R$ is Noetherian
+% \end{corollary}
+\section{Rees algebras}
+Let $R[\Sigma t]:=R[\gen{\Sigma}t]$. 
+\begin{theorem}\label{Rees}
+    If $I$ is an ideal of a Noetherian ring $R$, then
+    \[\forall \Sigma\in\List(\List I).\,(\Good_{\List I}\bars \Sigma\to\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau).\]
+\end{theorem}
+\begin{proof}
+    We prove this by induction on the proof of $\Good_{\List I}\bars \Sigma$.
+    \begin{itemize}
+        \item If $\Good_{\List I}\Sigma$, then we have $\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau$.
+        \item If $\forall \sigma\in\List I.\,\Good_{\List I}\bars \Sigma.\sigma$, then by the inductive hypothesis, we have
+        \begin{equation}
+            \forall \sigma.\,\forall \tau'\in \List{R[(\Sigma.\sigma) t]}.\,(\Good_{\List I} \Sigma.\sigma\lor \Good_{R[It]}(\phone))\bars\tau'.\label{eq:Rees-ih0}
+        \end{equation}
+        Since $R[\Sigma t]$ is Noetherian, we have $\forall \tau\in\List R[\Sigma t].\,\Good_{R[\Sigma t]}\bars\tau$.
+        Hence, to prove
+        \[\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau,\]
+        it suffices to prove
+        \[\forall \tau\in\List R[\Sigma t].\,(\Good_{R[\Sigma t]}\bars\tau\to (\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau).\]
+        We prove this by induction on the proof of $\Good_{R[\Sigma t]}\bars\tau$.
+        \begin{itemize}
+            \item If $\Good_{R[\Sigma t]}\tau$, then we have $(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau$.
+            \item If $\forall f\in R[\Sigma t].\,\Good_{R[\Sigma t]}\bars\tau.f$, then by the inductive hypothesis, we have
+            \begin{equation}
+                \forall f\in R[\Sigma t].\,(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.f.\label{eq:Rees-ih1}
+            \end{equation}
+            To prove $(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau$, it suffices to prove $\forall g\in R[It].\,(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g$.
+            \begin{itemize}
+                \item Let $g\in R[It]$. There exists $\sigma$ such that $g\in R[\sigma t]$.
+                By \cref{eq:Rees-ih0}, we have
+                \[(\Good_{\List I} \Sigma.\sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                Hence,
+                \[(\sigma\subseteq \gen{\Sigma}\lor\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                By \cref{eq:Rees-ih1}, we have
+                \[\sigma\subseteq \gen{\Sigma}\to(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                Hence, by \cref{bar-relative},
+                \[(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g.\qedhere\]
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{proof}
+\begin{corollary}\label{Rees-cor}
+    If $I$ is an ideal of a Noetherian ring $R$, then the Rees algebra $R[It]$ is Noetherian.
+\end{corollary}
+\begin{proof}
+    By letting $\Sigma:=[]$ and $\tau:=[]$ in \cref{Rees}, we have
+    \[\Good_{\List I}\bars []\to\Good_{R[It]}\bars[].\]
+    Since $I\subseteq R$ is Noetherian, we have $\Good_{\List I}\bars []$ by \cref{elem-list-cor}.
+    Hence $\Good_{R[It]}\bars[]$.
+\end{proof}
+\cref{KIT} is first proved by Coquand \cite{Coq26} without using that Rees algebras over Noetherian rings are Noetherian.
+\begin{corollary}[Krull's intersection theorem]\label{KIT}
+    Let $I$ be an ideal of a Noetherian ring $R$.
+    For every $x\in \bigcap_{n\in\N} I^n$, $x\in xI$ holds.
+    % d∈∩I^N → d∈dI because Good_R[It] [d,dt,...,dt^n] implies d∈dI.
+\end{corollary}
+\begin{proof}
+    We define a function $f:\N\to \List(R[It])$ by $f_n:=[x,xt,...,xt^{n-1}]$.
+    Since $R[It]$ is Noetherian, we have $\Good_{R[It]}\bars[]$.
+    Hence $\Good_{R[It]}\seqbars[]$.
+    Hence, there exists $N$ such that $\Good_{R[It]} [x,xt,...,xt^{N-1}]$.
+    This implies $x\in xI$.
+\end{proof}
+% \section*{Acknowledgments}
+% Ryu Hasegawa
+% Takeshi Saito
+% Peter Schuster
+% Ingo Blechschmidt
+% Thierry Coquand
+% Gabriele Buriola
+% Henri Lombardi
+% Sangwoo Kim
+% Yuto Ikeda
+% Hiromasa Kondo
+% Haruki Toyota
+% Koshiro Ichikawa
+% \section*{LLM disclosure}
+% We used Gemini 4 Neon to obtain some proofs.
+\begin{thebibliography}{99}
+% \bibitem[Ble25]{Ble25} I.~Blechschmidt, Personal communication, 2025.
+% \bibitem[Bur25]{Bur25} G.~Buriola, Personal communication, 2025.
+% \bibitem[BSB23]{BSB23} G.~Buriola, P.~Schuster, I.~Blechschmidt. A Constructive Picture of Noetherian Conditions and Well Quasi-orders. In: G.~Della Vedova, B.~Dundua, S.~Lempp, F.~Manea, eds., \emph{Unity of Logic and Computation}, 50--62. CiE 2023. Lecture Notes in Comput. Sci., Vol.~13967. Springer, Cham, 2023.
+\bibitem[Coq26]{Coq26} T.~Coquand, Personal communication, September 2026.
+\bibitem[CP99]{CP99} T.~Coquand, H.~Persson, Gröbner bases in type theory. In: T.~Altenkirch, B.~Reus, W.~Naraschewski, eds., \emph{TYPES 1998: Types for Proofs and Programs}. Lecture Notes in Comput. Sci., \textbf{1657}, 33--46. Springer, 1999.
+% \bibitem[JL91]{JL91} C.~Jacobsson, C.~Löfwall. Standard bases for general coefficient rings and a new constructive proof of Hilbert's basis theorem. \emph{J. Symbolic Comput.} 12(3):337--371, 1991.
+% \bibitem[Mar68]{Mar68} P.~Martin-L\"of. Notes on Constructive Mathematics. Almqvist \& Wiksell, 1968.
+% \bibitem[MRR88]{MRR88} R.~Mines, F.~Richman, W.~Ruitenburg. \emph{A course in constructive algebra}. Universitext. Springer-Verlag, New York, 1988.
+% \bibitem[Ric74]{Ric74} F.~Richman. Constructive aspects of Noetherian rings. \emph{Proc. Amer. Mat. Soc.} 44(2):436--441, 1974.
+% \bibitem[SZ06]{SZ06} P.~Schuster, J.~Zappe. Do Noetherian Modules Have Noetherian Basis Functions?. In: A.\ Beckmann, U.\ Berger, B.\ Löwe, J.V.\ Tucker (eds) \emph{Logical Approaches to Computational Barriers. CiE 2006}. Lecture Notes in Computer Science, vol 3988. Springer, Berlin, Heidelberg, 2006.
+% \bibitem[Sei74]{Sei74} A.~Seidenberg. What is Noetherian? \emph{Seminario Mat. e. Fis. di Milano} 44(1):55--61, 1974.
+% \bibitem[Ten74]{Ten74}
+% \bibitem[UFP13]{UFP13} The Univalent Foundations Program. \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}. Institute for Advanced Study, 2013.
+
+\end{thebibliography}
+\end{document}
