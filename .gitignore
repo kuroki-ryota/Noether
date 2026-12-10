@@ -1,0 +1,41 @@
+# LaTeX 基本的な補助ファイル
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# 参考文献 (BibTeX / Biber)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# 索引・用語集 (MakeIndex / Glossaries)
+*.idx
+*.ilg
+*.ind
+*.ist
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+
+# Beamer (スライド作成)
+*.nav
+*.snm
+*.vrb
+
+# その他よく生成されるファイル・フォルダ
+*.dvi
+*.ps
+*.xdv
+_minted*/
+auto/
