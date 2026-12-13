@@ -25,12 +25,12 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{problem}[theorem]{Problem}
 
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
+
 \makeatletter
 \newcommand{\tleft}{\mathrel\triangleleft}
 \newcommand{\tright}{\mathrel\triangleright}
@@ -57,30 +57,21 @@
 \newcommand\F{\mathbb{F}}
 \renewcommand\P{\mathcal{P}}
 \newcommand{\p}{\mathfrak{p}}
-\newcommand{\f}{\mathfrak{f}}
 \newcommand{\phzero}{{\scriptstyle\blacksquare}}
 \newcommand{\phone}{{\scriptstyle\square}}
 \newcommand{\bars}{\mid}
 \newcommand{\seqbars}{\mid_{\mathrm{seq}}}
 \newcommand\R{\prec}
 \newcommand\Rinv{\succ}
-\newcommand{\SGoodideal}{\SGood_\mathrm{ideal}}
-\newcommand{\SGoodlist}{\SGood_\mathrm{list}}
-\newcommand{\Goodideal}{\Good_\mathrm{ideal}}
 \newcommand{\Goodlist}{\Good_\mathrm{list}}
-\newcommand{\CD}{\mathrm{CD}}
 \newcommand{\LPO}{\mathrm{LPO}}
 \DeclareMathOperator{\acc}{\mathsf{acc}}
-\DeclareMathOperator{\blocked}{\mathsf{Blocked}}
 \DeclareMathOperator{\Good}{\mathsf{Good}}
 \DeclareMathOperator{\CoGood}{\mathsf{CoGood}}
-\DeclareMathOperator{\SGood}{\mathsf{SGood}}
-\newcommand{\monotone}{{\mathrm{monotone}}}
 \DeclareMathOperator{\Mono}{\mathrm{Mono}}
 \DeclareMathOperator{\upset}{\uparrow}
 \DeclareMathOperator{\Sh}{Sh}
 \DeclareMathOperator{\Idlfg}{Idl_{fg}}
-\DeclareMathOperator{\JL}{\mathsf{JL}}
 \DeclareMathOperator{\Kdim}{\mathsf{Kdim}}
 \DeclareMathOperator{\List}{List}
 
@@ -91,7 +82,7 @@
 
 \begin{document}
 
-\title{Constructive theory of Noetherian rings}
+\title{Constructive theory of Noetherian rings (unfinished)}
 \author{Ryota Kuroki}
 % \keywords{Constructive algebra, Noetherian rings}
 % \subjclass[2020]{Primary: 13F20; Secondary: }
@@ -244,13 +235,14 @@ Let $\gen{[\sigma_0,\ldots,\sigma_{n-1}]}:=\gen{\sigma_0,\ldots,\sigma_{n-1}}:=\
     \end{itemize}
   \end{itemize}
 \end{proof}
-The above method of using $\Good_M\sigma\lor\phi(\phone)$ appears in \cite{CL01}.
+The above method of using $\Good_M\sigma\lor\varphi(\phone)$ appears in \cite{CL01}.
 \begin{corollary}\label{elem-list}
     If $M$ is Noetherian, then $\Good_{\List M}\bars[]$.
 \end{corollary}
 \begin{proof}
     Let $\sigma:=[]$ and $\Sigma:=[]$ in \cref{elem-list-aux}.
 \end{proof}
+Before our work, Blechschmidt \cite{Ble25} has given a meta-theoretic proof of \cref{elem-list}.
 \subsection*{Extensions}
 \[[x_0,\ldots,x_{m-1}]\btright[y_0,\ldots,y_{n-1}]:\equiv \exists k_0,\ldots,k_{n-1}<m.\,((\forall i.\,k_i<k_{i+1})\land\forall i.\,x_{k_i}\equiv y_i\bmod\gen{x_0,\ldots,x_{k_i-1}}).\]
 For $R$-modules $N\subseteq M$, let $\pi:\List M\to\List M/N$ denote the projection.
@@ -316,6 +308,7 @@ For $R$-modules $N\subseteq M$, let $\pi:\List M\to\List M/N$ denote the project
 \begin{proof}
     Let $\tau=[]$ and $\sigma=[]$ in \cref{noe-ext-aux}.
 \end{proof}
+cf. \cite[Theorem III-2.1]{MRR88}
 \subsection*{Relativization}
 \begin{definition}
     Let $\varphi$ be a proposition.
@@ -323,7 +316,7 @@ For $R$-modules $N\subseteq M$, let $\pi:\List M\to\List M/N$ denote the project
     \[M_\varphi:=M/\{x\in M:\varphi\lor (x=0)\}.\]
     An $R$-module $M$ is \emph{$\varphi$-Noetherian} if $M_\varphi$ is Noetherian.
 \end{definition}
-Since $\Good_{M_\varphi}\sigma$ is equivalent to $\varphi \lor\Good_{M}\sigma$,
+Since $\Good_{M_\varphi}\bar{\sigma}$ is equivalent to $\varphi \lor\Good_{M}\sigma$,
 it is easy to verify that $M$ is $\varphi$-Noetherian if and only if $(\varphi\lor\Good_M(\phone))\bars []$.
 The relative version of \cref{noe-ext} follows:
 \begin{corollary}\label{noe-ext-rel}
@@ -388,7 +381,7 @@ The following theorem can be proved in the same way as \cref{noe-ext-aux}.
 \begin{definition}
     An $R$-module $M$ is \emph{$\varphi$-Artinian} if $M_\varphi$ is Artinian.
 \end{definition}
-Since $\CoGood_{M_\varphi}\sigma$ is equivalent to $\varphi \lor\CoGood_{M}\sigma$,
+Since $\CoGood_{M_\varphi}\bar\sigma$ is equivalent to $\varphi \lor\CoGood_{M}\sigma$,
 it is easy to verify that $M$ is $\varphi$-Artinian if and only if $(\varphi\lor\CoGood_M(\phone))\bars []$.
 The relative version of \cref{art-ext} follows:
 \begin{corollary}\label{art-ext-rel}
@@ -397,7 +390,7 @@ The relative version of \cref{art-ext} follows:
 \end{corollary}
 \subsection*{$0$-dimensional Noetherian rings are Artinian}
 \begin{definition}
-    A ring $R$ is \emph{$0$-dimensional} if $\forall x\in R.\,\exists n\ge0.\,x^n\in\gen{x^{n+1}}$.
+    A ring $R$ is \emph{$0$-dimensional} if $\forall x\in R.\,\exists e\ge0.\,x^e\in\gen{x^{e+1}}$.
 \end{definition}
 \begin{lemma}\label{0dim-noe-art-lem}
     Let $a,b\in R$. Let $\varphi$ be a proposition.
@@ -408,11 +401,10 @@ The relative version of \cref{art-ext} follows:
     Since there is a surjection $R/\gen{b}\to\gen{a}/\gen{ab}$, the module $\gen{a}/\gen{ab}$ is $\varphi$-Artinian.
     Hence, the assertion follows from \cref{art-ext-rel}.
 \end{proof}
-\begin{proof}[Algorithm]
+\begin{proof}[Informal algorithm]
     For simplicity, we consider the non-relativized version.
-    For an infinite sequence $x_0,x_1,\ldots\in R$, we describe how to find $n$ such that $\CoGood_{R/\gen{ab}}[x_0,\ldots,x_{n-1}]$.
-    It suffices to find $k$ such that $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R+\gen{ab}_R$.
-    (We can extract $n$ from the argument.)
+    For an infinite sequence $x_0,x_1,\ldots\in R$, we describe how to find $n$ and a witness of $\CoGood_{R/\gen{ab}}[x_0,\ldots,x_{n-1}]$.
+    It suffices to find $k$ and a witness of $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R+\gen{ab}_R$.
 
     Since $R/\gen{a}$ is Artinian, we can successively find $k_0<k_1<\cdots$ such that
     $x_{k_i}\in\gen{x_{k_i+1},x_{k_i+2},\ldots}_R+\gen{a}_R$.
@@ -467,10 +459,42 @@ The relative version of \cref{art-ext} follows:
 \begin{proof}
     Let $\sigma:=[]$ in \cref{0dim-noe-art-aux}.
 \end{proof}
-% \begin{proof}[Algorithm]
-%     For an infinite sequence $x_0,x_1,\ldots\in R$,
-%     we describe how to find $k$ such that $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R$.
-% \end{proof}
+\begin{proof}[Informal algorithm]
+    For an infinite sequence $x_0,x_1,\ldots\in R$,
+    we describe how to find $k$ such that $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R$.
+    We recursively define algorithms $A_\sigma$ parametrized by $\sigma\in\List R$.
+    The input of $A_\sigma$ is an infinite sequence $x_0,x_1,\ldots\in R$, and its output is
+    \begin{itemize}
+      \item a witness of $\Good\sigma$, or
+      \item a number $k$ with a witness of $x_k\in\gen{x_{k+1},x_{k+2},\ldots}+\gen{\sigma}$.
+    \end{itemize}
+    The definition of $A_\sigma$ is as follows: Since $R$ is $0$-dimensional,
+    there exists $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
+    \begin{itemize}
+        \item If we have a witness of $\Good\sigma.x_1$, then there are two cases:
+        \begin{itemize}
+            \item If it is a witness of $\Good\sigma$, then we output it.
+            \item If it is a witness of $x_1\in\gen{\sigma}$, then $x_1\in\gen{x_{2},x_{3},\ldots}+\gen{\sigma}$.
+        \end{itemize}
+        \item If we have a witness of $\Good\sigma.(1-ax_1)$, then there are two cases:
+        \begin{itemize}
+            \item If it is a witness of $\Good\sigma$, then we output it.
+            \item If it is a witness of $1-ax_1\in\gen{\sigma}$, then $x_0\in\gen{x_1,x_{2},x_{3},\ldots}+\gen{\sigma}$.
+        \end{itemize}
+        \item If we do not have either, then we repeatedly apply the algorithm of \cref{0dim-noe-art-lem} to $A_{\sigma.x_1}$ and $A_{\sigma.(1-ax_1)}$.
+        Note that if we get a witness of $\Good \sigma$ during the computation, we can immediately output it.
+    \end{itemize}
+    The recursion terminates because $R$ is Noetherian (i.e., $\Good\bars[]$).
+    The algorithm $A_{[]}$ is what we wanted.
+    % Since $R$ is $0$-dimensional, there exist $e_1,e_2,\ldots\ge0$ and $a_1,a_2,\ldots\in R$ such that $x_i^{e_i}(1-a_ix_i)=0$.
+    % Let $x_{0,i}:=x_i$ and $x_{1,i}:=1-a_ix_i$.
+    % We define $f:\List \{0,1\}\to\List R$ by
+    % \[f[b_0,\ldots,b_{n-1}]:=[x_{b_0,1},\ldots,x_{b_{n-1},n}].\]
+    % We can regard $\List \{0,1\}$ as a binary tree.
+    % Since $R$ is Noetherian, every infinite binary sequence has an initial segment $\sigma\in\List\{0,1\}$
+    % such that $\Good_Rf(\sigma)$ holds.
+\end{proof}
+
 \section{Rees algebras}
 The following hold:
 \begin{itemize}
@@ -527,10 +551,10 @@ Let $R[\Sigma t]:=R[\gen{\Sigma}t]$.
     Since $I\subseteq R$ is Noetherian, we have $\Good_{\List I}\bars []$ by \cref{elem-list}.
     Hence $\Good_{R[It]}\bars[]$.
 \end{proof}
+Before our work, Blechschmidt \cite{Ble26} has given a meta-theoretic proof of \cref{rees-noe}.
 \begin{corollary}[Krull's intersection theorem]\label{KIT}
     Let $I$ be an ideal of a Noetherian ring $R$.
     For every $x\in \bigcap_{n\in\N} I^n$, $x\in xI$ holds.
-    % d∈∩I^N → d∈dI because Good_R[It] [d,dt,...,dt^n] implies d∈dI.
 \end{corollary}
 \begin{proof}
     We define a function $f:\N\to \List(R[It])$ by $f_n:=[x,xt,...,xt^{n-1}]$.
@@ -539,30 +563,33 @@ Let $R[\Sigma t]:=R[\gen{\Sigma}t]$.
     Hence, there exists $N$ such that $\Good_{R[It]} [x,xt,...,xt^{N-1}]$.
     This implies $x\in xI$.
 \end{proof}
-\cref{KIT} is first proved by Coquand \cite{Coq26} without using \cref{rees-noe}.
-cf.\ \cite[VIII-Theorem 2.8]{MRR88}.
+Before our work, Coquand \cite{Coq26} has obtained a proof of \cref{KIT} without using \cref{rees-noe}.
+cf.\ \cite[Theorem VIII-2.8]{MRR88}.
 
 
-% \section*{Acknowledgments}
-% Ryu Hasegawa
-% Takeshi Saito
-% Peter Schuster
-% Ingo Blechschmidt
-% Thierry Coquand
-% Gabriele Buriola
-% Henri Lombardi
-% Sangwoo Kim
-% Yuto Ikeda
-% Hiromasa Kondo
-% Haruki Toyota
-% Koshiro Ichikawa
+\section*{Acknowledgments}
+The author would like to thank
+Ryu Hasegawa,
+Takeshi Saito,
+Peter Schuster,
+Ingo Blechschmidt,
+Thierry Coquand,
+Gabriele Buriola,
+Henri Lombardi,
+Yuto Arai,
+Sangwoo Kim,
+Yuto Ikeda,
+Hiromasa Kondo,
+Haruki Toyota,
+Koshiro Ichikawa
 \section*{LLM disclosure}
 We used Gemini 4 Neon to obtain some proofs:
 \cref{noe-ext-aux,art-ext-aux,0dim-noe-art-aux,rees-noe-aux}
 \begin{thebibliography}{99}
-% \bibitem[Ble25]{Ble25} I.~Blechschmidt, Personal communication, 2025.
+\bibitem[Ble25]{Ble25} I.~Blechschmidt, Personal communication, September 2025.
+\bibitem[Ble26]{Ble26} I.~Blechschmidt, Personal communication, September 2026.
 % \bibitem[Bur25]{Bur25} G.~Buriola, Personal communication, 2025.
-% \bibitem[BSB23]{BSB23} G.~Buriola, P.~Schuster, I.~Blechschmidt. A Constructive Picture of Noetherian Conditions and Well Quasi-orders. In: G.~Della Vedova, B.~Dundua, S.~Lempp, F.~Manea, eds., \emph{Unity of Logic and Computation}, 50--62. CiE 2023. Lecture Notes in Comput. Sci., Vol.~13967. Springer, Cham, 2023.
+\bibitem[BSB23]{BSB23} G.~Buriola, P.~Schuster, I.~Blechschmidt. A Constructive Picture of Noetherian Conditions and Well Quasi-orders. In: G.~Della Vedova, B.~Dundua, S.~Lempp, F.~Manea, eds., \emph{Unity of Logic and Computation}, 50--62. CiE 2023. Lecture Notes in Comput. Sci., Vol.~13967. Springer, Cham, 2023.
 \bibitem[CL01]{CL01} T.~Coquand, H.~Lombardi. \emph{Krull's principal ideal theorem}. Technical Report 30, Institut Mittag-Leffler, 2001. \url{http://hlombardi.free.fr/publis/3Krull.pdf}
 \bibitem[CP99]{CP99} T.~Coquand, H.~Persson. Gröbner bases in type theory. In: T.~Altenkirch, B.~Reus, W.~Naraschewski, eds., \emph{TYPES 1998: Types for Proofs and Programs}. Lecture Notes in Comput. Sci., \textbf{1657}, 33--46. Springer, 1999.
 \bibitem[Coq26]{Coq26} T.~Coquand, Personal communication, September 2026.
