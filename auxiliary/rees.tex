@@ -1,0 +1,70 @@
+\section{Rees algebras}
+The following hold:
+\begin{itemize}
+    \item If $R\to S$ is a surjective ring homomorphism and $R$ is Noetherian, then $S$ is Noetherian.
+    \item If $R$ is Noetherian, then $R[X]$ is Noetherian \cite{CP99}.
+    More generally, every algebra of finite type over a Noetherian ring is Noetherian.
+\end{itemize}
+Let $R[\Sigma t]:=R[\gen{\Sigma}t]$. 
+\begin{theorem}\label{rees-noe-aux}
+    If $I$ is an ideal of a Noetherian ring $R$, then
+    \[\forall \Sigma\in\List(\List I).\,(\Good_{\List I}\bars \Sigma\to\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau).\]
+\end{theorem}
+\begin{proof}
+    We prove this by induction on the proof of $\Good_{\List I}\bars \Sigma$.
+    \begin{itemize}
+        \item If $\Good_{\List I}\Sigma$, then we have $\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau$.
+        \item If $\forall \sigma\in\List I.\,\Good_{\List I}\bars \Sigma.\sigma$, then by the inductive hypothesis, we have
+        \begin{equation}
+            \forall \sigma.\,\forall \tau'\in \List{R[(\Sigma.\sigma) t]}.\,(\Good_{\List I} \Sigma.\sigma\lor \Good_{R[It]}(\phone))\bars\tau'.\label{eq:Rees-ih0}
+        \end{equation}
+        Since $R[\Sigma t]$ is Noetherian, we have $\forall \tau\in\List R[\Sigma t].\,\Good_{R[\Sigma t]}\bars\tau$.
+        Hence, to prove
+        \[\forall \tau\in \List{R[\Sigma t]}.\,(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau,\]
+        it suffices to prove
+        \[\forall \tau\in\List R[\Sigma t].\,(\Good_{R[\Sigma t]}\bars\tau\to (\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau).\]
+        We prove this by induction on the proof of $\Good_{R[\Sigma t]}\bars\tau$.
+        \begin{itemize}
+            \item If $\Good_{R[\Sigma t]}\tau$, then we have $(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau$.
+            \item If $\forall f\in R[\Sigma t].\,\Good_{R[\Sigma t]}\bars\tau.f$, then by the inductive hypothesis, we have
+            \begin{equation}
+                \forall f\in R[\Sigma t].\,(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.f.\label{eq:Rees-ih1}
+            \end{equation}
+            To prove $(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau$, it suffices to prove $\forall g\in R[It].\,(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g$.
+            \begin{itemize}
+                \item Let $g\in R[It]$. There exists $\sigma$ such that $g\in R[\sigma t]$.
+                By \cref{eq:Rees-ih0}, we have
+                \[(\Good_{\List I} \Sigma.\sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                Hence,
+                \[(\sigma\subseteq \gen{\Sigma}\lor\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                By \cref{eq:Rees-ih1}, we have
+                \[\sigma\subseteq \gen{\Sigma}\to(\Good_{\List I}\Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g\]
+                Hence, by \cref{bar-relative},
+                \[(\Good_{\List I} \Sigma\lor \Good_{R[It]}(\phone))\bars\tau.g.\qedhere\]
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{proof}
+\begin{corollary}\label{rees-noe}
+    If $I$ is an ideal of a Noetherian ring $R$, then the Rees algebra $R[It]$ is Noetherian.
+\end{corollary}
+\begin{proof}
+    By letting $\Sigma:=[]$ and $\tau:=[]$ in \cref{rees-noe-aux}, we have
+    \[\Good_{\List I}\bars []\to\Good_{R[It]}\bars[].\]
+    Since $I\subseteq R$ is Noetherian, we have $\Good_{\List I}\bars []$ by \cref{elem-list}.
+    Hence $\Good_{R[It]}\bars[]$.
+\end{proof}
+Before our work, Blechschmidt \cite{Ble26} has given a meta-theoretic proof of \cref{rees-noe}.
+\begin{corollary}[Krull's intersection theorem]\label{KIT}
+    Let $I$ be an ideal of a Noetherian ring $R$.
+    For every $x\in \bigcap_{n\in\N} I^n$, $x\in xI$ holds.
+\end{corollary}
+\begin{proof}
+    We define a function $f:\N\to \List(R[It])$ by $f_n:=[x,xt,...,xt^{n-1}]$.
+    Since $R[It]$ is Noetherian, we have $\Good_{R[It]}\bars[]$.
+    Hence $\Good_{R[It]}\seqbars[]$.
+    Hence, there exists $N$ such that $\Good_{R[It]} [x,xt,...,xt^{N-1}]$.
+    This implies $x\in xI$.
+\end{proof}
+Before our work, Coquand \cite{Coq26} has obtained a proof of \cref{KIT} without using \cref{rees-noe}.
+cf.\ \cite[Theorem VIII-2.8]{MRR88}.

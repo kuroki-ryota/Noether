@@ -1,0 +1,164 @@
+\section{Artinian modules}
+\begin{definition}
+        An $R$-module $M$ is \emph{Artinian}
+        if $(\List M,{\prec})$ satisfies $\CoGood\bars []$
+        where $\prec$, $\CoGood$ is defined by
+        \begin{align*}
+            \sigma\prec\tau&:\equiv\exists x\in M.\,\tau=\sigma.x,\\
+            \CoGood[x_0,\ldots,x_{n-1}]&:\equiv \exists k<n.\,x_k\in\gen{x_{k+1},\ldots,x_{n-1}}.
+        \end{align*}
+\end{definition}
+It is easy to verify the following:
+\begin{itemize}
+    \item Artinian modules are closed under submodules and quotients.
+    \item If $M$ is an Artinian $S$-module and $R\to S$ is a surjective ring homomorphism, then $M$ is Artinian as an $R$-module.
+\end{itemize}
+\subsection*{Extensions}
+\[[x_0,\ldots,x_{m-1}]\tright[y_0,\ldots,y_{n-1}]:\equiv \exists k_0,\ldots,k_{n-1}<m.\,((\forall i.\,k_i<k_{i+1})\land\forall i.\,x_{k_i}\equiv y_i\bmod\gen{x_{k_i+1},\ldots,x_{m-1}}).\]
+For $R$-modules $N\subseteq M$, let $\pi:\List M\to\List M/N$ denote the projection.
+\begin{lemma}\label{art-ext-lem0}
+    Let $N\subseteq M$ be $R$-modules.
+    Let $\sigma\in\List M$ and $\tau\in\List N$.
+    If $\sigma\tright \tau$ and $\CoGood_{N}\tau$ hold, then $\CoGood_M\sigma$ holds.
+\end{lemma}
+\begin{proof}
+    Let $\sigma=[x_0,\ldots,x_{m-1}]$ and $\tau=[y_0,\ldots,y_{n-1}]$.
+    By $\CoGood_N \tau$, there exists $j<n$ such that $y_j\in\gen{y_{j+1},\ldots,y_{m-1}}$.
+    Hence,
+    \[x_{k_j}\in y_j+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{y_{j+1},\ldots,y_{m-1}}+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{x_{k_j+1},\ldots,x_{m-1}}.\]
+    Hence, $\CoGood_M\sigma$.
+\end{proof}
+\begin{lemma}\label{art-ext-lem1}
+    Let $N\subseteq M$ be $R$-modules.
+    Let $\sigma,\sigma'\in\List M$ and $\tau\in\List N$.
+    If $\sigma\tright \tau$ and $\CoGood_{M/N}\pi(\sigma')$ hold, then there exists $y\in N$ such that $(\sigma\concat\sigma')\tright\tau.y$.
+\end{lemma}
+\begin{proof}
+    Let $\sigma=[x_0,\ldots,x_{m-1}]$, $\sigma'=[x_0',\ldots,x_{m'-1}']$, and $\tau=[y_0,\ldots,y_{n-1}]$.
+    By $\CoGood_{M/N}\pi(\sigma')$, there exists $k'<m'$ and $y\in N$ such that
+    $x_{k'}'-y\in\gen{x_{k'+1}',\ldots,x_{m'-1}'}$.
+    This $y$ satisfies $(\sigma\concat\sigma')\tright\tau.y$.
+\end{proof}
+The following theorem can be proved in the same way as \cref{noe-ext-aux}.
+\begin{theorem}\label{art-ext-aux}
+    Let $N\subseteq M$ be $R$-modules such that $M/N$ is Artinian.
+    Then,
+    \[\forall \tau\in\List N.\,(\CoGood_N\bars \tau\to \forall \sigma\in\List M.\,(\sigma\tright\tau\to\CoGood_M\bars \sigma)).\]
+\end{theorem}
+\begin{corollary}\label{art-ext}
+    Let $N\subseteq M$ be $R$-modules.
+    If $N$ and $M/N$ are Artinian, then $M$ is Artinian.
+\end{corollary}
+\begin{proof}
+    Let $\tau=[]$ and $\sigma=[]$ in \cref{art-ext-aux}.
+\end{proof}
+\subsection*{Relativization}
+\begin{definition}
+    An $R$-module $M$ is \emph{$\varphi$-Artinian} if $M_\varphi$ is Artinian.
+\end{definition}
+Since $\CoGood_{M_\varphi}\bar\sigma$ is equivalent to $\varphi \lor\CoGood_{M}\sigma$,
+it is easy to verify that $M$ is $\varphi$-Artinian if and only if $(\varphi\lor\CoGood_M(\phone))\bars []$.
+The relative version of \cref{art-ext} follows:
+\begin{corollary}\label{art-ext-rel}
+    Let $N\subseteq M$ be $R$-modules and $\varphi$ be a proposition.
+    If $N$ and $M/N$ are $\varphi$-Artinian, then $M$ is $\varphi$-Artinian.
+\end{corollary}
+\subsection*{$0$-dimensional Noetherian rings are Artinian}
+\begin{definition}
+    A ring $R$ is \emph{$0$-dimensional} if $\forall x\in R.\,\exists e\ge0.\,x^e\in\gen{x^{e+1}}$.
+\end{definition}
+\begin{lemma}\label{0dim-noe-art-lem}
+    Let $a,b\in R$. Let $\varphi$ be a proposition.
+    If $R/\gen{a}$ and $R/\gen{b}$ are $\varphi$-Artinian, then $R/\gen{ab}$ is $\varphi$-Artinian.
+\end{lemma}
+\begin{proof}
+    The sequence $0\to \gen{a}/\gen{ab} \to R/\gen{ab}\to R/\gen{a}\to0$ is exact.
+    Since there is a surjection $R/\gen{b}\to\gen{a}/\gen{ab}$, the module $\gen{a}/\gen{ab}$ is $\varphi$-Artinian.
+    Hence, the assertion follows from \cref{art-ext-rel}.
+\end{proof}
+\begin{proof}[Informal algorithm]
+    For simplicity, we consider the non-relativized version.
+    For an infinite sequence $x_0,x_1,\ldots\in R$, we describe how to find $n$ and a witness of $\CoGood_{R/\gen{ab}}[x_0,\ldots,x_{n-1}]$.
+    It suffices to find $k$ and a witness of $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R+\gen{ab}_R$.
+
+    Since $R/\gen{a}$ is Artinian, we can successively find $k_0<k_1<\cdots$ such that
+    $x_{k_i}\in\gen{x_{k_i+1},x_{k_i+2},\ldots}_R+\gen{a}_R$.
+    Then, we can find $y_0,y_1,\ldots\in R$ such that
+    \[x_{k_i}\in ay_i+\gen{x_{k_i+1},x_{k_i+2},\ldots}_R.\]
+    Since $R/\gen{b}$ is Artinian, we can find $j$ such that
+    $y_{j}\in\gen{y_{j+1},y_{j+2}\ldots}_R+\gen{b}_R$.
+    Hence,
+    \begin{align*}
+    x_{k_{j}}&\in\gen{x_{k_{j+1}},x_{k_{j+2}},\ldots}_R+\gen{ab}_R+\gen{x_{k_j+1},x_{k_j+2},\ldots}_R
+    \\&\subseteq\gen{x_{k_{j}+1},x_{k_{j}+2},\ldots}_R+\gen{ab}_R\qedhere
+    \end{align*}
+\end{proof}
+\begin{theorem}\label{0dim-noe-art-aux}
+    If $R$ is a $0$-dimensional ring,
+    then
+    \[\forall \sigma\in\List R.\,(\Good_R\bars\sigma\to(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[]).\]
+    % where $\pi:\List R\to\List R/\gen{\sigma}$ denotes the projection.
+\end{theorem}
+\begin{proof}
+    We prove this by induction on the proof of $\Good_R\bars\sigma$.
+    \begin{itemize}
+        \item If $\Good_R\sigma$, then we have $(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[]$.
+        \item If $\forall x\in R.\,\Good_R\bars\sigma.x$, then by the inductive hypothesis, we have
+        \begin{equation}
+            \forall x\in R.\,(\Good_R\sigma.x\lor\CoGood_{R/\gen{\sigma.x}}(\phone))\bars[].\label{eq:0dim-noe-art-ih}
+        \end{equation}
+        To prove $(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[]$, it suffices to prove
+        \[\forall x_0,x_1\in R.\,(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)],\]
+        where $\pi$ denotes the projection.
+        Let $x_0,x_1\in R$.
+        Since $R$ is $0$-dimensional, there exists $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
+        By \cref{eq:0dim-noe-art-ih}, we have
+            \[
+                (\Good_R\sigma.x_1\lor\CoGood_{R/\gen{\sigma.x_1}}(\phone))\bars[],\quad
+                (\Good_R\sigma.(1-ax_1)\lor\CoGood_{R/\gen{\sigma.(1-ax_1)}}(\phone))\bars[].\]
+            Hence, $R/\gen{\sigma.x_1}$ and $R/\gen{\sigma.(1-ax_1)}$ are $\varphi$-Artinian, where $\varphi:\equiv (x_1\in\gen{\sigma})\lor (1-ax_1\in\gen{\sigma})\lor\Good_R\sigma$.
+            Successively applying \cref{0dim-noe-art-lem}, $R/\gen{\sigma}$ is $\varphi$-Artinian.
+            Hence, 
+            \[(\varphi\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[].\]
+            By monotonicity,
+            \[(\varphi\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)].\]
+            On the other hand,
+            \[((x_1\in\gen{\sigma})\lor (1-ax_1\in\gen{\sigma}))\to (\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)].\]
+            Hence, by \cref{bar-relative}, we have
+            \[(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)].\qedhere\]
+    \end{itemize}
+\end{proof}
+\begin{corollary}
+    If $R$ is $0$-dimensional and Noetherian, then $R$ is Artinian.
+\end{corollary}
+\begin{proof}
+    Let $\sigma:=[]$ in \cref{0dim-noe-art-aux}.
+\end{proof}
+\begin{proof}[Informal algorithm]
+    For an infinite sequence $x_0,x_1,\ldots\in R$,
+    we describe how to find $k$ such that $x_{k}\in \gen{x_{k+1},x_{k+2},\ldots}_R$.
+    We recursively define algorithms $A_\sigma$ parametrized by $\sigma\in\List R$.
+    The input of $A_\sigma$ is an infinite sequence $x_0,x_1,\ldots\in R$, and its output is
+    \begin{itemize}
+      \item a witness of $\Good\sigma$, or
+      \item a number $k$ with a witness of $x_k\in\gen{x_{k+1},x_{k+2},\ldots}+\gen{\sigma}$.
+    \end{itemize}
+    The definition of $A_\sigma$ is as follows: Since $R$ is $0$-dimensional,
+    there exists $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
+    \begin{itemize}
+        \item If we have a witness of $\Good\sigma.x_1$, then there are two cases:
+        \begin{itemize}
+            \item If it is a witness of $\Good\sigma$, then we output it.
+            \item If it is a witness of $x_1\in\gen{\sigma}$, then $x_1\in\gen{x_{2},x_{3},\ldots}+\gen{\sigma}$.
+        \end{itemize}
+        \item If we have a witness of $\Good\sigma.(1-ax_1)$, then there are two cases:
+        \begin{itemize}
+            \item If it is a witness of $\Good\sigma$, then we output it.
+            \item If it is a witness of $1-ax_1\in\gen{\sigma}$, then $x_0\in\gen{x_1,x_{2},x_{3},\ldots}+\gen{\sigma}$.
+        \end{itemize}
+        \item If we do not have either, then we repeatedly apply the algorithm of \cref{0dim-noe-art-lem} to $A_{\sigma.x_1}$ and $A_{\sigma.(1-ax_1)}$.
+        Note that if we get a witness of $\Good \sigma$ during the computation, we can immediately output it.
+    \end{itemize}
+    The recursion terminates because $R$ is Noetherian (i.e., $\Good\bars[]$).
+    The algorithm $A_{[]}$ is what we wanted.
+\end{proof}

@@ -1,0 +1,81 @@
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm}
+% \usepackage{tikz}
+% \usepackage{tikz-cd}
+\usepackage{mathtools,enumitem}
+\usepackage{xurl,here,capt-of}
+\usepackage{hyperref}
+\usepackage{bussproofs}
+% \usepackage{docmute}
+\usepackage[capitalise]{cleveref}
+\hypersetup{colorlinks=true,citecolor=red}
+\setlistdepth{10}
+\renewlist{itemize}{itemize}{10}
+\let\OLDthebibliography\thebibliography
+\renewcommand\thebibliography[1]{
+  \OLDthebibliography{#1}
+  \setlength{\parskip}{0pt}
+  \setlength{\itemsep}{3pt plus 0.3ex}
+}
+\setlist[itemize]{label=$\bullet$}
+
+% \usetikzlibrary{arrows.meta}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\makeatletter
+\newcommand{\tleft}{\mathrel\triangleleft}
+\newcommand{\tright}{\mathrel\triangleright}
+\DeclareRobustCommand{\btleft}{\mathrel{\mathpalette\btlr@\blacktriangleleft}}
+\DeclareRobustCommand{\btright}{\mathrel{\mathpalette\btlr@\blacktriangleright}}
+
+\newcommand{\btlr@}[2]{%
+  \begingroup
+  \sbox\z@{$\m@th#1\triangleright$}%
+  \sbox\tw@{\resizebox{1.1\wd\z@}{1.1\ht\z@}{\raisebox{\depth}{$\m@th#1\mkern-1mu#2$}}}%
+  \ht\tw@=\ht\z@ \dp\tw@=\dp\z@ \wd\tw@=\wd\z@
+  \copy\tw@
+  \endgroup
+}
+
+\makeatother
+\newcommand{\concat}{%
+  \mathbin{{+}\mspace{-8mu}{+}}%
+}
+\newcommand\gen[1]{\langle{#1}\rangle}
+\newcommand\N{\mathbb{N}}
+\newcommand\Z{\mathbb{Z}}
+\newcommand\Q{\mathbb{Q}}
+\newcommand\F{\mathbb{F}}
+\renewcommand\P{\mathcal{P}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\phzero}{{\scriptstyle\blacksquare}}
+\newcommand{\phone}{{\scriptstyle\square}}
+\newcommand{\bars}{\mid}
+\newcommand{\seqbars}{\mid_{\mathrm{seq}}}
+\newcommand\R{\prec}
+\newcommand\Rinv{\succ}
+\newcommand{\Goodlist}{\Good_\mathrm{list}}
+\newcommand{\LPO}{\mathrm{LPO}}
+\DeclareMathOperator{\acc}{\mathsf{acc}}
+\DeclareMathOperator{\Good}{\mathsf{Good}}
+\DeclareMathOperator{\CoGood}{\mathsf{CoGood}}
+\DeclareMathOperator{\Mono}{\mathrm{Mono}}
+\DeclareMathOperator{\upset}{\uparrow}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\Idlfg}{Idl_{fg}}
+\DeclareMathOperator{\Kdim}{\mathsf{Kdim}}
+\DeclareMathOperator{\List}{List}
+
+\newenvironment{bprooftree}
+  {\leavevmode\hbox\bgroup}
+  {\DisplayProof\egroup}
+

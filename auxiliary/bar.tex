@@ -1,0 +1,84 @@
+\section{Bar predicates}
+We use $-,\phzero,\phone$ as placeholders.
+\begin{definition}
+    Let $\R$ be a binary relation on a set $X$, and let $P$ be a predicate on $X$.
+    \begin{enumerate}
+    \item
+    We inductively define a predicate $P\bars (-)$ on $X$ by
+    \[\begin{bprooftree}
+        \AxiomC{$P(x)$}
+        \UnaryInfC{$P\bars x$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$\forall y\in X.\,(x\R y\to P\bars y)$}
+        \UnaryInfC{$P\bars x$}
+    \end{bprooftree}.\]
+    If we want to make $X$ explicit, we write $P\bars_X x$ for $P\bars x$.
+    If $P\bars x$ holds, we say that $P$ \emph{bars $x$}.
+    \item We define a predicate $P\seqbars (-)$ on $X$ by
+    \[P\seqbars x:\equiv\forall a:\N\to X.\,((a_0=x\land \forall n\in \N.\,a_n\R a_{n+1})\to\exists n\in\N.\,P(a_n)).\]
+    \end{enumerate}
+    We always have $P\bars x\to P\seqbars x$.
+    The converse holds classically.
+\end{definition}
+A predicate $P$ on $X$ is \emph{monotone} if $\forall x,y\in X.\,(x\R y)\to (P(x)\to P(y))$.
+\begin{definition}
+    We inductively generate the monotonization $\Mono P$ of $P$ by
+    \[\begin{bprooftree}
+        \AxiomC{$P(x)$}
+        \UnaryInfC{$(\Mono P)(x)$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$x\R y\land(\Mono P)(x)$}
+        \UnaryInfC{$(\Mono P)(y)$}
+    \end{bprooftree}.\]
+\end{definition}
+Let $\upset x:=\{y\in X:(\Mono (x=(\phone)))(y)\}=\{y\in X:\exists x_0,\ldots,x_n\in X.\,x=x_0\R\cdots\R x_n=y\}$.
+\begin{lemma}\label{bar-monotone}
+    If $P$ is monotone, then $P\bars(-)$ is monotone.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to \forall y.\,(x\R y\to P\bars y))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $\forall y.\,(x\R y\to P\bars y)$ holds since $P$ is monotone.
+        \item If $\forall y\Rinv x.\,P\bars y$, then $\forall y.\,(x\R y\to P\bars y)$ holds.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{Pbars-Qbars}
+    Let $P,Q$ be predicates on $(X,\R)$ and let $x\in X$.
+    If $\forall y\in \upset x.\, (P(y)\to Q\bars y)$, then $(P\bars x)\to(Q\bars x)$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to((\forall y\in \upset x.\, (P(y)\to Q\bars y))\to Q\bars x))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $(\forall y\in \upset x.\, (P(y)\to Q\bars y))\to Q\bars x$.
+        \item If $\forall x'\Rinv x.\,P\bars x'$, then we have $\forall x'\Rinv x.\,((\forall y\in \upset x'.\, (P(y)\to Q\bars y))\to Q\bars x')$ by the inductive hypothesis.
+        Hence $(\forall y\in \upset x.\, (P(y)\to Q\bars y))\to Q\bars x$.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{bar-conjunction}
+    Let $P,Q$ be monotone predicates on $(X,\R)$.
+    If $P\bars x$ and $Q\bars x$, then $(P(\phone)\land Q(\phone))\bars x$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,(P\bars x\to(Q\bars x\to(P(\phone)\land Q(\phone))\bars x))$ by induction on the proof of $P\bars x$.
+    \begin{itemize}
+        \item If $P(x)$, then $\forall y\in\upset x.\,(Q(y)\to (P(y)\land Q(y)))$.
+        Hence $Q\bars x\to(P(\phone)\land Q(\phone))\bars x$ by \cref{Pbars-Qbars}.
+        \item If $\forall y\Rinv x.\,P\bars y$, then we have $\forall y\Rinv x.\,(Q\bars y\to(P(\phone)\land Q(\phone))\bars y)$ by the inductive hypothesis.
+        Hence $Q\bars x\to(P(\phone)\land Q(\phone))\bars x$ by \cref{bar-monotone}.\qedhere
+    \end{itemize}
+\end{proof}
+\begin{lemma}\label{bar-relative}
+    Let $A$ be a proposition, $P$ be a monotone predicate on $(X,\R)$, and $x\in X$.
+    If $(A\lor P(\phone))\bars x$ and $A\to (P\bars x)$, then $P\bars x$.
+\end{lemma}
+\begin{proof}
+    We prove $\forall x.\,((A\lor P(\phone))\bars x\to ((A\to (P\bars x))\to P\bars x))$ by induction on the proof of $(A\lor P(\phone))\bars x$.
+    \begin{itemize}
+        \item If $A\lor P(x)$, then $(A\to (P\bars x))\to P\bars x$.
+        \item If $\forall y\Rinv x.\,(A\lor P(\phone))\bars y$, then we have $\forall y\Rinv x.\,((A\to (P\bars y))\to P\bars y)$
+        by the inductive hypothesis.
+        Hence $(A\to (P\bars x))\to P\bars x$ by \cref{bar-monotone}.\qedhere
+    \end{itemize}
+\end{proof}
