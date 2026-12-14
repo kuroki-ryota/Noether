@@ -1,0 +1,222 @@
+% UTF-8, LuaLaTeX
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=24mm]{geometry}
+\setlength{\emergencystretch}{2em}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\nC}{\neg_C}
+\title{素イデアルを一つ下に取るには\\
+\large \texttt{polynomial-rings-translation.tex} 第3節の解説}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+素イデアル鎖の先頭に、指定された元 $t$ を含まない素イデアルを
+一つ付け足したい。第3節では、この操作を Noetherian 性に基づく
+帰納法で実現する。まず古典的な証明を見て、次にその証明のどこで
+帰納法を使うのかを追う。式番号 (1)--(3) は元のファイルに合わせた。
+
+\section{古典的には何を証明しているのか}
+
+$B$ を可換 Noetherian 環、$I$ をイデアル、$P$ を素イデアル、
+$t\in B$ とする。仮定は
+\[
+ \forall u\in B,\ d\in\mathbb N.\quad ut^d\in I\ \Longrightarrow\ u\in P.
+ \tag{3}
+\]
+ここで $0\in\mathbb N$ とする。目標は素イデアル $Q$ で
+\[
+ \boxed{I\subseteq Q\subseteq P,\qquad t\notin Q}
+\]
+を満たすものを取ることである。$t\in P$ なら $t$ 自身が
+$Q\subsetneq P$ の証人になる。
+
+\subsection*{なぜこの仮定なのか}
+もし求める $Q$ があれば、$ut^d\in I\subseteq Q$ と $t\notin Q$ から
+素性によって $u\in Q\subseteq P$ となる。従って (3) は必要である。
+十分性を見るために
+\[
+ S=\{ut^d\mid u\notin P,\ d\in\mathbb N\}
+\]
+を考える。$P$ が素なので $S$ は積で閉じ、$1$ を含む。
+条件 (3) は古典的には $I\cap S=\varnothing$ と同値である。
+また $S$ は $B\setminus P$ と $t$ を両方含む。従って $S$ を避ければ
+求める二つの条件を同時に満たせる。
+
+\subsection*{古典的な証明}
+$I$ を含み $S$ と交わらないイデアルの族は $I$ を含む。
+Noetherian 性により、この族の極大元 $Q$ を取る。
+ここでの極大性は「$S$ と交わらない」という制約の下での極大性である。
+
+$xy\in Q$ かつ $x,y\notin Q$ と仮定する。$Q+(x)$ と $Q+(y)$ は
+ともに $Q$ より真に大きいので、極大性により両方とも $S$ と交わる。
+そこで $u,v\notin P$ と $d,e\in\mathbb N$ を選んで
+\[
+ ut^d\in Q+(x),\qquad vt^e\in Q+(y)
+\]
+と書ける。ところが $xy\in Q$ より
+\[
+ uvt^{d+e}\in (Q+(x))(Q+(y))\subseteq Q.
+\]
+左辺の元は $S$ にも属するので矛盾する。従って $Q$ は素である。
+
+\clearpage
+\section{帰納仮定から極大性が出てくる仕組み}
+
+以下では最終的に証明したい命題を $C$ に固定する。元の定理では
+「与えられた多項式列について、次元の定義に現れる指数と係数が存在する」
+という命題である。記号を
+\[
+ \nC U=(U\to C),\qquad JU=((U\to C)\to C)
+\]
+と定める。$J(\exists s\,G(s))$ があるとき、$G(s)$ を満たす任意の
+$s$ から $C$ を示せば $C$ が得られる。これが「$J$ の下で $s$ を取る」
+という表現の意味である。
+
+$JV\to V$ が成立するとき $V$ を安定という。例えば $JU$ は安定である。
+実際、$w:J(JU)$ と $k:U\to C$ に対して $w(\lambda v.\,v(k))$ は
+$C$ の証明になる。一般に $V$ が安定なら、$JU$ と $U\to V$ から
+$V$ を得られる。後でこの性質を何度も使う。
+
+\subsection*{リストで極大性を表す}
+$s$ を $B$ の元の有限リスト、$s.x$ を末尾に $x$ を追加したリストとし、
+$M_s(x)=J(x\in\gen{s})$ とおく。条件 $F(s)$ の下での極大性を
+\[
+ F(s),\qquad \forall x\,\bigl(F(s.x)\to M_s(x)\bigr) \tag{2}
+\]
+で表す。後半の意味は、条件を保って追加できる元はすべて、
+すでに $s$ で生成されている、ということである。
+
+\subsection*{極大化の補題の証明}
+$F([])$ を仮定し、(2) を満たす任意の $s$ から $C$ を示す方法が
+与えられたとする。目標は $C$ である。元の第2節で
+$\mathrm{Good}_B\mid []$ から導いた帰納法は
+\[
+ \left[\forall s\,\left(
+ \left(\forall x\,((M_s(x)\to C)\to H(s.x))\right)\to H(s)
+ \right)\right]\ \Longrightarrow\ H([]). \tag{1}
+\]
+ここで $H(s):=F(s)\to C$ と選ぶ。このとき帰納仮定は
+\[
+ \forall x\,\bigl((M_s(x)\to C)\to(F(s.x)\to C)\bigr).
+\]
+二つの仮定を受け取る順番を入れ替えると
+\[
+ \forall x\,\bigl(F(s.x)\to \underbrace{((M_s(x)\to C)\to C)}_{JM_s(x)}\bigr).
+\]
+$M_s(x)$ は安定なので、これで (2) の後半が得られた。
+従って $F(s)$ を仮定すれば (2) が揃い、与えられた方法で $C$ を示せる。
+これが $H(s)$ である。帰納法の結論 $F([])\to C$ に $F([])$ を渡せばよい。
+
+\paragraph{応用例} $F(s)$ を「$s$ の全成分がイデアル $I$ に入る」とする。
+$F(s)$ から $M_s\subseteq I$ が従い、$I(x)$ なら $F(s.x)$ なので
+(2) から $M_s(x)$ も従う。こうして $J(\exists s\,I=M_s)$ を得る。
+
+\clearpage
+\section{素イデアルを得るために何を極大化するか}
+
+ここから $I(z)$ は相対化したイデアルへの所属を表す。
+各 $I(z)$ は安定で $C$ から従い、通常のイデアルの閉性を満たす。
+相対化した素イデアル $P$ は、さらに
+\[
+ P(1)\to C,\qquad P(ab)\to J(P(a)\lor P(b))
+\]
+を満たす。$I+\gen{s}$ に対応する述語と、これに課す条件を
+\[
+ \begin{aligned}
+ L_s(z)&=J\bigl(\exists v\,(I(v)\land z-v\in\gen{s})\bigr),\\
+ F(s)&=\forall u,d\,\bigl(L_s(ut^d)\to P(u)\bigr)
+ \end{aligned}
+\]
+とする。古典的証明で $I+\gen{s}$ が $S$ と交わらないと要求した箇所である。
+$L_{[]}=I$ は $I(z)$ の安定性から従う。従って $F([])$ は
+相対化した (3)、すなわち $\forall u,d\,(I(ut^d)\to P(u))$ である。
+
+極大化の補題により $J$ の下で (2) を満たす $s$ を取り、$Q=L_s$ とおく。
+定義から $I\subseteq Q$。$F(s)$ に $d=0$ を代入すると $Q\subseteq P$、
+$u=1,d=1$ を代入すると $Q(t)\to P(1)\to C$ を得る。
+
+\section{素性の証明を一段ずつ読む}
+
+目標は $Q(xy)\to J(Q(x)\lor Q(y))$ である。$Q(xy)$ を仮定し、
+$k:(Q(x)\lor Q(y))\to C$ を受け取る。左右の選言を $k$ に渡せるので、
+$Q(x)\to C$ と $Q(y)\to C$ が使える。以下で $C$ を導けばよい。
+
+\paragraph{手順1　極大性を使う}
+$F(s.x)$ なら (2) から $M_s(x)$、従って $Q(x)$ である。
+$y$ についても同様なので
+\[
+ F(s.x)\to C,\qquad F(s.y)\to C. \tag{$\star$}
+\]
+古典的にはここで $S$ との二つの交わりから元を選んだ。
+今回は $(\star)$ の左側を使うために、まず $F(s.x)$ を示す。
+
+\paragraph{手順2　$F(s.x)$ の証明を始める}
+任意の $u,d$ について $L_{s.x}(ut^d)$ を仮定する。目標は $P(u)$ である。
+$P(u)$ は安定なので、さらに $p:P(u)\to C$ を仮定して $C$ を示せばよい。
+今度は $(\star)$ の右側を使うために $F(s.y)$ を示す。
+
+\paragraph{手順3　$F(s.y)$ を示す}
+任意の $v,e$ について $L_{s.y}(vt^e)$ を仮定する。
+二つの所属の表示を $J$ の下で $ut^d=q+ax$、$vt^e=q'+by$ と取る。
+ここで $Q(q),Q(q')$ である。積を展開すると
+\[
+ uvt^{d+e}=qq'+qby+q'ax+abxy.
+\]
+各項が $Q$ に入るので $Q(uvt^{d+e})$ を得る。この結論は安定なので
+二つの表示を $J$ の下で使ってよい。$F(s)$ と $P$ の素性により
+\[
+ Q(uvt^{d+e})\ \Longrightarrow\ P(uv)\
+ \Longrightarrow\ J(P(u)\lor P(v)).
+\]
+
+\clearpage
+\paragraph{手順4　仮定を内側から解消する}
+$P(v)$ を得るには、その安定性により $JP(v)$ を示せば十分である。
+$r:P(v)\to C$ を仮定する。$P(u)$ の場合は手順2の $p$、
+$P(v)$ の場合は $r$ が $C$ を返す。従って $J(P(u)\lor P(v))$ に
+この場合分けを渡して $C$ を得る。これで $JP(v)$、従って $P(v)$ が示せた。
+
+残った仮定を次の順で解消する。
+\begin{enumerate}
+ \item $v,e$ は任意だったので、手順3の所属の仮定を解消して
+ $F(s.y)$ を得る。$(\star)$ の右側から $C$ が従う。
+ \item 手順2で仮定した $p:P(u)\to C$ を解消して $JP(u)$ を得る。
+ 安定性から $P(u)$ が従う。
+ \item $u,d$ は任意だったので $F(s.x)$ を得る。
+ $(\star)$ の左側から $C$ が従う。
+ \item 最初に受け取った $k$ を解消して $J(Q(x)\lor Q(y))$ を得る。
+\end{enumerate}
+これで $Q$ の素性が示された。極大化の補題まで含めた結論は
+\[
+ \boxed{J\bigl(\exists Q\ \text{素イデアル}.\quad
+ I\subseteq Q\subseteq P\ \land\ (Q(t)\to C)\bigr).}
+\]
+必要なら、極大化の補題の応用例により $Q$ を有限リストで表せる。
+
+\section{元の第5節での使い方}
+
+列の先頭を $t$ とし、残りの列に対して使うイデアルを
+\[
+ I'(z)=J\bigl(\exists d\in\mathbb N,\ b\in B.\ I(t^d(z-bt))\bigr)
+\]
+とする。残りの列に対応する鎖の最下項 $P_1$ が $I'$ を含むとする。
+$b=0$ とすれば $I(ut^d)\to I'(u)\to P_1(u)$ なので (3) が使える。
+また $d=0,b=1$ とすれば $I'(t)$、従って $P_1(t)$ である。
+よって $J$ の下で
+\[
+ P_1\subsetneq\cdots\subsetneq P_n
+ \quad\longmapsto\quad
+ Q\subsetneq P_1\subsetneq\cdots\subsetneq P_n
+\]
+と鎖を延長できる。新しい段の証人は $P_1(t)$ と $Q(t)\to C$ である。
+延長された鎖から $C$ を返す関数を、上の存在命題を包む $J$ に渡せばよい。
+
+\paragraph{空列の場合}
+鎖の出発点には $I(1)\to C$ から $I$ を含む素イデアルを得る補題を使う。
+この場合は $F(s)=(L_s(1)\to C)$ として極大化する。$Q(xy)$ と
+$Q(x)\to C,\ Q(y)\to C$ を仮定すると、同じ $(\star)$ から
+$JL_{s.x}(1)$ と $JL_{s.y}(1)$ が従う。安定性で両方の所属を得て
+手順3と同じ積の計算を $1\cdot1$ に施すと $Q(1)$、従って $C$ を得る。
+\end{document}

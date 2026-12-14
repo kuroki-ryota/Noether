@@ -1,0 +1,18 @@
+\section{Artinian rings are $0$-dimensional and Noetherian}
+\begin{proposition}
+  Artinian rings are $0$-dimensional.
+\end{proposition}
+\begin{proof}
+  Let $R$ be an Artinian ring.
+  Since $\CoGood\bars []$, we have $\CoGood\seqbars []$.
+  For $x\in R$, we define $f:\N\to \List R$ by
+  \[f(n):=[x^0,\ldots,x^{n-1}]\].
+  Then, there exists $N\ge0$ such that $\CoGood(f(N))$.
+  Hence, there exists $e<N$ such that $x^e\in(x^{e+1},\ldots,x^{N-1})=(x^{e+1})$.
+\end{proof}
+\begin{conjecture}
+  If $R$ is an Artinian ring, then $(\phone^\phzero=0)\ibars([]_{\N},[]_{\sqrt{0_R}})$
+\end{conjecture}
+\begin{conjecture}
+  If $R$ is an Artinian ring, then $R$ is Noetherian.
+\end{conjecture}

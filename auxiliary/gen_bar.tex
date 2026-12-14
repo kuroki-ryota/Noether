@@ -1,0 +1,51 @@
+\subsection*{Interactive bar predicates}
+\begin{definition}\label{def:interactive-bar}
+    Let $\Rzero,\R$ be binary relations on a set $Z$, and let $P$ be a predicate on $Z$.
+    % \begin{enumerate}
+    %     \item 
+    We inductively define a predicate $P\ibars (-)$ on $Z$ by
+    \[\begin{bprooftree}
+        \AxiomC{$P(z)$}
+        \UnaryInfC{$P\ibars z$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$\exists w\Rzeroinv z.\,\forall z'\Rinv w.\,P\ibars z'$}
+        \UnaryInfC{$P\ibars z$}
+    \end{bprooftree}.\]
+    % \item We define a predicate $P\iseqbars (-)$ on $X$ by
+    % \[P\iseqbars z:\equiv\exists a:Z_1\to Z.\,((\forall \sigma\in Z_1.\,\sigma.a(\sigma)\in Z_0)\land\forall b:Z_0\to Z.\,((\forall \tau\in Z_0.\,\tau.b(\tau)\in Z_1)\to\exists n\in\N.\,P(z_{a,b}(n)))),\]
+    % where
+    % \begin{align*}
+    % Z_0&:=\{[x_0,\ldots,x_{n-1}]\in\List Z:(n\in2\N)\land(x_0\Rzero x_1\R x_2\Rzero\cdots \R x_{n-1})\}\\
+    % Z_1&:=\{[x_0,\ldots,x_{n-1}]\in\List Z:(n\in1+2\N)\land(x_0\Rzero x_1\R x_2\Rzero\cdots \Rzero x_{n-1})\}\\
+    % z_{a,b}(n)&:=\begin{cases*}
+    %     z&if $n=0$\\
+    %     a([z_{a,b}(0),\ldots,z_{a,b}(n-1)])&if $n\in1+2\Z$\\
+    %     b([z_{a,b}(0),\ldots,z_{a,b}(n-1)])&if $n\in2+2\Z$\\
+    % \end{cases*}
+    % \end{align*}
+    % \end{enumerate}
+    % We always have $P\ibars x\to P\iseqbars x$.
+    % The converse holds classically.
+\end{definition}
+Let $X,Y$ be sets.
+For a predicate $P(\phzero,\phone)$ on $X\times Y$, we inductively generate a predicate $[P]\ibars(-)$ on $\List X\times \List Y$ by
+    \[\begin{bprooftree}
+        \AxiomC{$\exists k<n.\,P(x_k,y_k)$}
+        \UnaryInfC{$[P]\ibars ([x_0,\ldots,x_{n-1}],[y_0,\ldots,y_{n-1}])$}
+    \end{bprooftree},
+    \begin{bprooftree}
+        \AxiomC{$\exists x.\,\forall y.\,[P]\ibars (\sigma.x,\tau.y)$}
+        \UnaryInfC{$[P]\ibars [\sigma,\tau]$}
+    \end{bprooftree}.\]
+Unless otherwise specified, $\phzero$ (resp.\ $\phone$) is used as a placeholder for the first (resp.\ second) argument.
+% Unless otherwise specified, 
+% we define binary relations $\Rzero,\R$ on $(\List X)\times (\List Y)$ as follows:
+% \begin{align*}
+%     (\sigma_0,\tau_0)\Rzero(\sigma_1,\tau_1)&:\equiv(\sigma_0\R x_1)\land(y_0=y_1),\\
+%     (x_0,y_0)\R(x_1,y_1)&:\equiv(x_0=x_1)\land(y_0\R y_1).
+% \end{align*}
+% For a predicate $P$ on $X\times Y$, we sometimes write $P(\phzero,\phone)$ to specify the arguments.
+% \begin{example}
+%     If $(X,\R)=(1,{=})$, then $P(\phzero,\phone)\ibars(x,y)$ is equivalent to $P(1,\phone)\bars y$.
+% \end{example}

@@ -1,0 +1,75 @@
+\section{Principal ideal rings}
+\begin{definition}
+  A ring $R$ is \emph{B\'ezout} if every finitely generated ideal of $R$ is principal.
+\end{definition}
+
+\begin{theorem}
+  If $R$ is a Noetherian B\'ezout ring, then $\Kdim R<2$.
+  More precisely, for all $x,y\in R$ there exists $m\ge 0$ such that
+  \[
+    xy^m\in\gen{x^2,xy^{m+1}}.
+  \]
+\end{theorem}
+\begin{proof}
+  Fix $x,y\in R$ and put $I_i=\gen{x,y^i}$ for $i\ge 0$.
+  Call a list $\sigma=[c_0,\ldots,c_{n-1}]$ admissible if for each $i<n$
+  there exists $d_i\in R$ such that
+  \[
+    I_i=\gen{d_i},\qquad x=d_i c_i.
+  \]
+  Every admissible list has an admissible extension by one element.
+  Indeed, choose a generator $d_n$ of $I_n$ by the B\'ezout property
+  and take $c_n$ with $x=d_n c_n$ since $x\in I_n$.
+
+  There exists an admissible list satisfying $\Good_R$.
+  To see this, prove by induction on $\Good_R\bars\sigma$ that
+  if $\sigma$ is admissible, it has an admissible extension
+  (possibly itself) satisfying $\Good_R$.
+  In the first rule take $\sigma$ itself.
+  In the second rule take one admissible extension $\sigma.c_n$
+  as above and apply the induction hypothesis to it.
+  Now use $\Good_R\bars []$ and the admissibility of $[]$.
+
+  For the resulting list take $k<n$ and $r_i\in R$ with
+  $c_k=\sum_{i<k}r_i c_i$.
+  If $k=0$, then $c_0=0$, so $x=0$ and we may take $m=0$.
+  Otherwise write $k=m+1$. For each $i<k$ we have $i\le m$,
+  so $y^m\in I_i$ and we can write $y^m=d_i t_i$.
+  Multiplying the dependence relation by $d_k y^m$ gives
+  \[
+    xy^m=d_k c_k y^m
+    =d_k\sum_{i<k}r_i c_i d_i t_i
+    =x d_k\sum_{i<k}r_i t_i
+    \in x I_k=\gen{x^2,xy^{m+1}}.
+  \]
+  This gives the required exponents $1,m$.
+\end{proof}
+
+\begin{theorem}
+  If $R$ is a Noetherian B\'ezout ring and $I\subseteq R$ is an ideal,
+  then $[\phone\in\gen{\phzero}]\ibars([]_I,[]_I)$.
+\end{theorem}
+\begin{proof}
+  Write $P(x,y)$ for $y\in\gen{x}$, where $x,y\in I$.
+  For $\tau=[y_0,\ldots,y_{n-1}]$ in $\List I$, call
+  $\sigma=[x_0,\ldots,x_{n-1}]$ in $\List I$ compatible with $\tau$ if
+  \[
+    \gen{x_k}=\gen{y_0,\ldots,y_{k-1}}\qquad(k<n).
+  \]
+  In particular, the ideal on the right is $(0)$ for $k=0$.
+  By induction on $\Good_I\bars\tau$ we prove that
+  $[P]\ibars(\sigma,\tau)$ for every $\sigma$ compatible with $\tau$.
+  \begin{itemize}
+    \item If $\Good_I\tau$, take $k<n$ with
+    $y_k\in\gen{y_0,\ldots,y_{k-1}}=\gen{x_k}$.
+    The first rule for interactive bars applies.
+    \item In the inductive step, choose $x\in R$ with
+    $\gen{x}=\gen{\tau}$ by the B\'ezout property.
+    Since $\gen{\tau}\subseteq I$, we have $x\in I$.
+    For every $y\in I$, the list $\sigma.x$ is compatible with $\tau.y$.
+    Thus the induction hypothesis gives $[P]\ibars(\sigma.x,\tau.y)$
+    for every $y\in I$, and the second rule gives $[P]\ibars(\sigma,\tau)$.
+  \end{itemize}
+  As an $R$-submodule of $R$, the ideal $I$ is Noetherian.
+  Hence $\Good_I\bars []$, and the two empty lists are compatible.
+\end{proof}
