@@ -1,0 +1,46 @@
+\[\Jac R:=\{x\in R:\forall a\in R.\,1-ax\in R^\times\}.\]
+\begin{theorem}[Nakayama's lemma]\label{nakayama-fg}
+  Let $M$ be a finitely generated $R$-module.
+  If $M\subseteq(\Jac R)M$, then $M=0$.
+\end{theorem}
+\begin{proof}
+  Let $M=\gen{x_0,\ldots,x_{n-1}}$.
+  We prove $M=0$ by induction on $n$.
+  \begin{itemize}
+    \item If $n=0$, then $M=0$.
+    \item If $n\ge1$, then assume that $M\subseteq(\Jac R)M$.
+    Then, there exist $z_0,\ldots,z_{n-1}\in\Jac R$ such that
+    \[x_{n-1}=z_0x_0+\cdots+z_{n-1}x_{n-1}.\]
+    Hence, $x_{n-1}\in\gen{x_0,\ldots,x_{n-2}}$.
+    Hence,
+    $\gen{x_0,\ldots,x_{n-2}}=M\subseteq (\Jac R)M=(\Jac R)\gen{x_0,\ldots,x_{n-2}}$.
+    Hence, by the inductive hypothesis, $M=\gen{x_0,\ldots,x_{n-2}}=0$.\qedhere
+  \end{itemize}
+\end{proof}
+\begin{theorem}[Nakayama's lemma for Noetherian modules]\label{nakayama-noether}
+  Let $M$ be a Noetherian $R$-module.
+  If $M\subseteq(\Jac R)M$, then $M=0$.
+\end{theorem}
+\begin{proof}
+  Assume that $M\subseteq(\Jac R)M$.
+  Let $x\in M$.
+  It suffices to prove
+  \[\forall \sigma\in\List M.\,(\Good\bars\sigma\to (\Good \sigma\lor x=0)).\]
+  We prove this by induction on the proof of $\Good\bars \sigma$.
+  \begin{itemize}
+    \item If $\Good \sigma$, then $\Good \sigma\lor x=0$ holds.
+    \item If $\forall y\in M\,\Good\bars\sigma.y$, then by the inductive hypothesis, we have
+    \[\forall y.\,\Good \sigma.y\lor x=0.
+    \]
+    Hence, $M_\varphi=\gen{\sigma}$, where $\varphi:\equiv\Good \sigma\lor x=0$.
+    By \cref{nakayama-fg}, $M_\varphi=0$. Hence, $x=_{M_{\varphi}}0$.
+    Hence, $\varphi$ holds.\qedhere
+  \end{itemize}
+\end{proof}
+\begin{corollary}\label{nakayama-noether-1}
+    Let $M$ be a Noetherian $R$-module, and $N$ be its submodule.
+  If $M\subseteq N+(\Jac R)M$, then $N=M$.
+\end{corollary}
+\begin{proof}
+  Apply \cref{nakayama-noether} to $M/N$.
+\end{proof}

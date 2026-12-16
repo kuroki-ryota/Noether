@@ -2,7 +2,7 @@
 \begin{definition}\label{def:artinian}
         An $R$-module $M$ is \emph{Artinian}
         if $(\List M,{\prec})$ satisfies $\CoGood\bars []$
-        where $\prec$, $\CoGood$ is defined by
+        where $\R$, $\CoGood$ are defined by
         \begin{align*}
             \sigma\prec\tau&:\equiv\exists x\in M.\,\tau=\sigma.x,\\
             \CoGood[x_0,\ldots,x_{n-1}]&:\equiv \exists k<n.\,x_k\in\gen{x_{k+1},\ldots,x_{n-1}}.
@@ -23,9 +23,9 @@ For $R$-modules $N\subseteq M$, let $\pi:\List M\to\List M/N$ denote the project
 \end{lemma}
 \begin{proof}
     Let $\sigma=[x_0,\ldots,x_{m-1}]$ and $\tau=[y_0,\ldots,y_{n-1}]$.
-    By $\CoGood_N \tau$, there exists $j<n$ such that $y_j\in\gen{y_{j+1},\ldots,y_{m-1}}$.
+    By $\CoGood_N \tau$, there exists $j<n$ such that $y_j\in\gen{y_{j+1},\ldots,y_{n-1}}$.
     Hence,
-    \[x_{k_j}\in y_j+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{y_{j+1},\ldots,y_{m-1}}+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{x_{k_j+1},\ldots,x_{m-1}}.\]
+    \[x_{k_j}\in y_j+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{y_{j+1},\ldots,y_{n-1}}+\gen{x_{k_j+1},\ldots,x_{m-1}}\subseteq \gen{x_{k_j+1},\ldots,x_{m-1}}.\]
     Hence, $\CoGood_M\sigma$.
 \end{proof}
 \begin{lemma}\label{art-ext-lem1}
@@ -56,7 +56,7 @@ The following theorem can be proved in the same way as \cref{noe-ext-aux}.
 \begin{definition}
     An $R$-module $M$ is \emph{$\varphi$-Artinian} if $M_\varphi$ is Artinian.
 \end{definition}
-Since $\CoGood_{M_\varphi}\bar\sigma$ is equivalent to $\varphi \lor\CoGood_{M}\sigma$,
+Since $\CoGood_{M_\varphi}\bar\sigma$ is equivalent to $\varphi \lor\CoGood_{M}\sigma$ when $\length{\sigma}\ge1$,
 it is easy to verify that $M$ is $\varphi$-Artinian if and only if $(\varphi\lor\CoGood_M(\phone))\bars []$.
 The relative version of \cref{art-ext} follows:
 \begin{corollary}\label{art-ext-rel}
@@ -111,13 +111,13 @@ The relative version of \cref{art-ext} follows:
         \[\forall x_0,x_1\in R.\,(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)],\]
         where $\pi$ denotes the projection.
         Let $x_0,x_1\in R$.
-        Since $R$ is $0$-dimensional, there exists $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
+        Since $R$ is $0$-dimensional, there exist $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
         By \cref{eq:0dim-noe-art-ih}, we have
             \[
                 (\Good_R\sigma.x_1\lor\CoGood_{R/\gen{\sigma.x_1}}(\phone))\bars[],\quad
                 (\Good_R\sigma.(1-ax_1)\lor\CoGood_{R/\gen{\sigma.(1-ax_1)}}(\phone))\bars[].\]
             Hence, $R/\gen{\sigma.x_1}$ and $R/\gen{\sigma.(1-ax_1)}$ are $\varphi$-Artinian, where $\varphi:\equiv (x_1\in\gen{\sigma})\lor (1-ax_1\in\gen{\sigma})\lor\Good_R\sigma$.
-            Successively applying \cref{0dim-noe-art-lem}, $R/\gen{\sigma}$ is $\varphi$-Artinian.
+            Applying \cref{0dim-noe-art-lem} repeatedly, $R/\gen{\sigma}$ is $\varphi$-Artinian.
             Hence, 
             \[(\varphi\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[].\]
             By monotonicity,
@@ -128,7 +128,7 @@ The relative version of \cref{art-ext} follows:
             \[(\Good_R\sigma\lor\CoGood_{R/\gen{\sigma}}(\phone))\bars[\pi(x_0),\pi(x_1)].\qedhere\]
     \end{itemize}
 \end{proof}
-\begin{corollary}
+\begin{corollary}\label{0dim-noe-art}
     If $R$ is $0$-dimensional and Noetherian, then $R$ is Artinian.
 \end{corollary}
 \begin{proof}
@@ -144,7 +144,7 @@ The relative version of \cref{art-ext} follows:
       \item a number $k$ with a witness of $x_k\in\gen{x_{k+1},x_{k+2},\ldots}+\gen{\sigma}$.
     \end{itemize}
     The definition of $A_\sigma$ is as follows: Since $R$ is $0$-dimensional,
-    there exists $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
+    there exist $e\ge0$ and $a\in R$ such that $x_1^e(1-ax_1)=0$.
     \begin{itemize}
         \item If we have a witness of $\Good\sigma.x_1$, then there are two cases:
         \begin{itemize}

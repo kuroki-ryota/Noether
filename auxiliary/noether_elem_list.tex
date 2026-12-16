@@ -1,0 +1,45 @@
+Let $\gen{[\sigma_0,\ldots,\sigma_{n-1}]}:=\gen{\sigma_0,\ldots,\sigma_{n-1}}:=\gen{\sigma_0}+\cdots+\gen{\sigma_{n-1}}$.
+\begin{definition}
+  We define a relation $\R$ and a predicate $\Good_{\List M}$ on $\List(\List M)$ by
+        \begin{align*}
+            \Sigma\R\Sigma'&:\equiv\exists \sigma\in \List M.\,\Sigma'=\Sigma.\sigma,\\
+            \Good_{\List M}[\sigma_0,\ldots,\sigma_{n-1}]&:\equiv \exists k<n.\,\sigma_k\subseteq\gen{\sigma_0,\ldots,\sigma_{k-1}}.
+        \end{align*}
+\end{definition}
+\begin{theorem}\label{elem-list-aux}
+  $\forall \sigma\in \List M.\,(\Good_M\bars \sigma\to \forall \Sigma\in \List(\List M).\,(\sigma\subseteq\gen{\Sigma}\to(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma))$.
+\end{theorem}
+\begin{proof}
+  We prove this by induction on the proof of $\Good_M\bars \sigma$.
+  \begin{itemize}
+    \item If $\Good_M\sigma$, then $\forall \Sigma\in \List(\List M).\,(\sigma\subseteq\gen{\Sigma}\to(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma)$ holds.
+    \item If $\forall x\in M.\, \Good_M\bars\sigma.x$, then by the inductive hypothesis, we have
+    \begin{equation}
+    \forall x\in M.\,\forall \Sigma'\in \List(\List M).\,(\sigma.x\subseteq\gen{\Sigma'}\to(\Good_M (\sigma.x)\lor \Good_{\List M}(\phone))\bars\Sigma').\label{eq:elem-list-ih}
+    \end{equation}
+    Let $\Sigma\in \List(\List M)$ and assume $\sigma\subseteq\gen{\Sigma}$.
+    To prove $(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma$,
+    it suffices to prove $\forall \tau\in \List M.\,(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau$.
+    \begin{itemize}
+      \item Let $\tau=[x_0,\ldots,x_{n-1}]\in \List M$.
+      By \cref{eq:elem-list-ih}, we have
+      \[\bigwedge_{k<n}((\Good_M (\sigma.x_k)\lor \Good_{\List M}(\phone))\bars\Sigma.\tau).\]
+      Hence, by \cref{bar-conjunction}, we have
+      \[\left(\bigwedge_{k<n}(\Good_M (\sigma.x_k)\lor \Good_{\List M}(\phone))\right)\bars\Sigma.\tau.\]
+      Hence,
+      \[(\tau\subseteq \gen{\sigma}\lor\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau.\]
+      Since $\tau\subseteq \gen{\sigma}\to (\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau$, we have
+      \[(\Good_M \sigma\lor \Good_{\List M}(\phone))\bars\Sigma.\tau\]
+      by \cref{bar-relative}.
+    \qedhere
+    \end{itemize}
+  \end{itemize}
+\end{proof}
+The above method of using $\Good_M\sigma\lor\varphi(\phone)$ appears in \cite{CL01}.
+\begin{corollary}\label{elem-list}
+    If $M$ is Noetherian, then $\Good_{\List M}\bars[]$.
+\end{corollary}
+\begin{proof}
+    Let $\sigma:=[]$ and $\Sigma:=[]$ in \cref{elem-list-aux}.
+\end{proof}
+Before our work, Blechschmidt \cite{Ble25} has given a meta-theoretic proof of \cref{elem-list}.
